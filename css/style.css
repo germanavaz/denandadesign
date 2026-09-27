@@ -383,7 +383,7 @@ body {
 }
 .portfolio__thumbs img {
   width: 100%;
-  /* aspect-ratio: 4/5; */
+  aspect-ratio: 4 / 5;
   /* object-fit: cover; */
   border-radius: var(--radius-sm);
   background: var(--card-navy);
@@ -668,12 +668,8 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .portfolio__grid {
-    grid-template-columns: 1fr;
-  }
-  .portfolio__phone {
-    max-width: 220px;
-    margin-inline: auto;
+  .portfolio__thumbs {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .about__grid {
@@ -701,7 +697,7 @@ body {
     grid-template-columns: 1fr;
   }
   .portfolio__thumbs {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
   .section-lead {
     margin-bottom: 32px;
@@ -730,6 +726,6 @@ body {
     min-height: auto;
   }
   .portfolio__thumbs {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(1, 1fr);
   }
 }

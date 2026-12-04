@@ -1777,12 +1777,9 @@ html:not(.js) .reviews__controls {
     height: min(58svh, 480px);
     margin-top: clamp(32px, 6svh, 56px);
   }
+  /* no mobile a faixa de especialidades sai: a mão fecha o hero */
   .hero__meta {
-    order: 3;
-  }
-  .hero__meta {
-    flex-direction: column;
-    align-items: flex-start;
+    display: none;
   }
   .scroll-cue {
     display: none;
@@ -1834,12 +1831,6 @@ html:not(.js) .reviews__controls {
 }
 
 @media (max-width: 640px) {
-  .hero__disciplines {
-    gap: 6px 18px;
-  }
-  .hero__disciplines li + li::before {
-    display: none;
-  }
   .line--indent {
     padding-left: 0.5em;
   }

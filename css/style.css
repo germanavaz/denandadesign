@@ -179,25 +179,49 @@ em {
   transform: none;
 }
 
+/* ---------- fluido roxo que segue o mouse ---------- */
+.fluid {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fluid {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    /* "screen" só clareia: vira brilho no escuro e quase some no creme */
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+  .fluid.is-active {
+    opacity: 1;
+  }
+}
+.fluid__blob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+.fluid__blob--lead {
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  background: radial-gradient(closest-side, rgb(156 36 120 / 0.65), rgb(122 44 140 / 0.3) 55%, transparent);
+}
+.fluid__blob--tail {
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  background: radial-gradient(closest-side, rgb(91 42 134 / 0.42), rgb(91 42 134 / 0.16) 60%, transparent);
+}
+
 /* =========================================================
    TIPOGRAFIA
    ========================================================= */
-.label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-label);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--orange-light);
-}
-.label__num {
-  font-variant-numeric: tabular-nums;
-  color: var(--text-faint);
-  letter-spacing: 0.06em;
-}
 
 .display {
   font-family: var(--font-display);
@@ -225,8 +249,8 @@ em {
   display: block;
   overflow: clip;
   /* espaço para descendentes e para o itálico que se inclina para fora */
-  padding: 0.04em 0.12em 0.12em 0;
-  margin: -0.04em -0.12em -0.12em 0;
+  padding: 0.06em 0.14em 0.24em 0;
+  margin: -0.06em -0.14em -0.24em 0;
 }
 .line > span {
   display: block;
@@ -487,17 +511,6 @@ em {
 .hero__content {
   position: relative;
 }
-.hero__eyebrow {
-  margin-bottom: clamp(20px, 3vw, 36px);
-  color: var(--text-muted);
-}
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 0 4px rgb(242 121 74 / 0.18);
-}
 
 .hero__title {
   font-family: var(--font-display);
@@ -510,10 +523,10 @@ em {
 }
 .hero__title em,
 .contact__title em {
-  /* o itálico se inclina além da caixa; o padding mantém o gradiente sob o glifo inteiro */
+  /* o itálico se inclina além da caixa e o "g" desce abaixo dela; o padding mantém o gradiente sob o glifo inteiro */
   display: inline-block;
-  padding-right: 0.14em;
-  margin-right: -0.14em;
+  padding: 0.08em 0.14em 0.26em 0;
+  margin: -0.08em -0.14em -0.26em 0;
 }
 .hero__title em {
   font-weight: 300;
@@ -604,9 +617,6 @@ em {
   row-gap: 24px;
   align-items: end;
   margin-bottom: clamp(56px, 7vw, 104px);
-}
-.section-head__eyebrow {
-  grid-column: 1 / -1;
 }
 .section-head__title {
   grid-column: 1 / span 7;
@@ -1008,9 +1018,6 @@ em {
   background: var(--maroon);
   color: var(--cream);
 }
-.about .label {
-  color: var(--maroon);
-}
 .about .display {
   color: var(--maroon);
 }
@@ -1136,12 +1143,6 @@ em {
   inset: 0;
   z-index: -1;
   background: radial-gradient(80% 90% at 85% 110%, rgb(16 14 46 / 0.55), transparent 70%);
-}
-.reviews .label {
-  color: var(--cream);
-}
-.reviews .label__num {
-  color: rgb(251 244 234 / 0.6);
 }
 .reviews .display em {
   color: var(--cream);
@@ -1311,6 +1312,7 @@ html:not(.js) .reviews__controls {
     radial-gradient(40% 45% at 55% 50%, rgb(156 36 120 / 0.45), transparent 72%),
     radial-gradient(30% 35% at 75% 70%, rgb(242 121 74 / 0.28), transparent 72%);
   pointer-events: none;
+  will-change: transform;
 }
 .contact__inner {
   display: grid;
@@ -1598,7 +1600,6 @@ html:not(.js) .reviews__controls {
 .js .hero__title .line > span {
   transform: translateY(105%);
 }
-.js .hero__eyebrow,
 .js .hero__intro,
 .js .hero__meta {
   opacity: 0;
@@ -1610,7 +1611,6 @@ html:not(.js) .reviews__controls {
 .is-ready .hero__title .line > span {
   animation: rise 1100ms var(--ease-out) var(--d, 0ms) both;
 }
-.is-ready .hero__eyebrow,
 .is-ready .hero__meta {
   animation: fade 700ms ease var(--d, 0ms) both;
 }

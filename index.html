@@ -69,6 +69,12 @@
 
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
+    <!-- Fluido roxo que acompanha o mouse (decorativo) -->
+    <div class="fluid" aria-hidden="true">
+      <span class="fluid__blob fluid__blob--tail" data-fluid-tail></span>
+      <span class="fluid__blob fluid__blob--lead" data-fluid-lead></span>
+    </div>
+
     <!-- ===================== HEADER ===================== -->
     <header class="site-header" data-header>
       <div class="container site-header__inner">
@@ -110,11 +116,6 @@
         </figure>
 
         <div class="container hero__content">
-          <p class="label hero__eyebrow" style="--d: 0ms">
-            <span class="dot" aria-hidden="true"></span>
-            Fernanda de Menezes — Designer gráfica
-          </p>
-
           <h1 class="hero__title">
             <span class="line" style="--d: 80ms"><span>Precisa de um</span></span>
             <span class="line line--indent" style="--d: 180ms"><span><em>designer</em></span></span>
@@ -157,7 +158,6 @@
       <section class="services section" id="servicos">
         <div class="container">
           <header class="section-head">
-            <p class="label section-head__eyebrow" data-reveal><span class="label__num">(01)</span> O que posso fazer por você</p>
             <h2 class="display section-head__title" data-reveal="lines">
               <span class="line"><span>Serviços</span></span>
             </h2>
@@ -243,7 +243,6 @@
         <div class="work__sticky" data-work-sticky>
           <div class="container work__head">
             <div class="work__heading">
-              <p class="label" data-reveal><span class="label__num">(02)</span> Trabalhos selecionados</p>
               <h2 class="display" id="work-title" data-reveal="lines">
                 <span class="line"><span>Portfólio</span></span>
               </h2>
@@ -397,7 +396,6 @@
       <section class="about section" id="sobre">
         <div class="container about__grid">
           <header class="about__head">
-            <p class="label" data-reveal><span class="label__num">(03)</span> Sobre mim</p>
             <h2 class="display" data-reveal="lines">
               <span class="line"><span>Me conheça</span></span>
               <span class="line"><span><em>melhor</em></span></span>
@@ -464,7 +462,6 @@
         <div class="container">
           <header class="reviews__head">
             <div>
-              <p class="label" data-reveal><span class="label__num">(04)</span> Quem me recomenda</p>
               <h2 class="display display--md" id="reviews-title" data-reveal="lines">
                 <span class="line"><span>Avaliação dos clientes</span></span>
               </h2>
@@ -525,9 +522,8 @@
 
       <!-- ===================== CONTATO ===================== -->
       <section class="contact" id="contato" aria-labelledby="contact-title">
-        <div class="contact__glow" aria-hidden="true"></div>
+        <div class="contact__glow" aria-hidden="true" data-contact-glow></div>
         <div class="container contact__inner">
-          <p class="label" data-reveal><span class="label__num">(05)</span> Contato</p>
           <h2 class="display display--xl contact__title" id="contact-title" data-reveal="lines">
             <span class="line"><span>Estou aqui</span></span>
             <span class="line line--indent"><span><em>para ajudar.</em></span></span>

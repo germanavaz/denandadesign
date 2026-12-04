@@ -453,12 +453,103 @@
     });
   }
 
+  /* ---------------------------------------------------------
+     Fluido roxo: dois brilhos seguem o mouse com molas diferentes
+     (um rápido, um que arrasta atrás) e o da frente estica na
+     direção do movimento — lê como líquido, não como um círculo.
+     Na seção de contato, o fundo também acompanha o cursor.
+     Decorativo: só com mouse e sem "movimento reduzido".
+     --------------------------------------------------------- */
+  function initFluid() {
+    var wrap = document.querySelector(".fluid");
+    var lead = document.querySelector("[data-fluid-lead]");
+    var tail = document.querySelector("[data-fluid-tail]");
+    var contact = document.getElementById("contato");
+    var glow = document.querySelector("[data-contact-glow]");
+    if (!wrap || !lead || !tail) return;
+
+    function enabled() { return finePointer.matches && !reduceMotion.matches; }
+
+    var mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    var a = { x: mouse.x, y: mouse.y, vx: 0, vy: 0 };   // da frente
+    var b = { x: mouse.x, y: mouse.y, vx: 0, vy: 0 };   // rastro
+    var g = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }; // fundo do contato
+    var running = false;
+    var started = false;
+
+    function spring(p, tx, ty, k, d) {
+      p.vx = (p.vx + (tx - p.x) * k) * d;
+      p.vy = (p.vy + (ty - p.y) * k) * d;
+      p.x += p.vx;
+      p.y += p.vy;
+      return Math.abs(tx - p.x) + Math.abs(ty - p.y) + Math.abs(p.vx) + Math.abs(p.vy) > 0.1;
+    }
+
+    function step() {
+      var moving = spring(a, mouse.x, mouse.y, 0.16, 0.72);
+      moving = spring(b, mouse.x, mouse.y, 0.05, 0.82) || moving;
+      if (glow) moving = spring(g, g.tx, g.ty, 0.04, 0.8) || moving;
+
+      var speed = Math.min(Math.hypot(a.vx, a.vy), 80);
+      var stretch = 1 + speed / 160;
+      var angle = Math.atan2(a.vy, a.vx);
+      lead.style.transform =
+        "translate3d(" + a.x.toFixed(1) + "px," + a.y.toFixed(1) + "px,0) rotate(" + angle.toFixed(3) + "rad) scale(" + stretch.toFixed(3) + "," + (1 / stretch).toFixed(3) + ")";
+      tail.style.transform = "translate3d(" + b.x.toFixed(1) + "px," + b.y.toFixed(1) + "px,0)";
+      if (glow) glow.style.transform = "translate3d(" + g.x.toFixed(1) + "px," + g.y.toFixed(1) + "px,0)";
+
+      if (moving) requestAnimationFrame(step);
+      else running = false;
+    }
+    function kick() {
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }
+
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || !enabled()) return;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      if (!started) {
+        // primeira aparição: nasce onde o mouse está, sem atravessar a tela
+        started = true;
+        a.x = b.x = mouse.x;
+        a.y = b.y = mouse.y;
+      }
+      wrap.classList.add("is-active");
+
+      aimGlow();
+      kick();
+    }, { passive: true });
+
+    function aimGlow() {
+      if (!glow || !contact) return;
+      var r = contact.getBoundingClientRect();
+      var inside = mouse.y >= r.top && mouse.y <= r.bottom;
+      // o centro do brilho fica a ~62% da seção; ele se desloca até o cursor
+      g.tx = inside ? (mouse.x - (r.left + r.width * 0.62)) * 0.7 : 0;
+      g.ty = inside ? (mouse.y - (r.top + r.height * 0.6)) * 0.7 : 0;
+    }
+    // rolar com o mouse parado também move o brilho do contato
+    window.addEventListener("scroll", function () {
+      if (!started || !enabled()) return;
+      aimGlow();
+      kick();
+    }, { passive: true });
+
+    document.documentElement.addEventListener("pointerleave", function () {
+      wrap.classList.remove("is-active");
+      g.tx = g.ty = 0;
+      kick();
+    });
+    window.addEventListener("blur", function () { wrap.classList.remove("is-active"); });
+  }
+
   function initYear() {
     var el = document.querySelector("[data-year]");
     if (el) el.textContent = new Date().getFullYear();
   }
 
-  [initHeader, initReveal, initHero, initWork, initLightbox, initReviews, initCopy, initYear].forEach(function (fn) {
+  [initHeader, initReveal, initHero, initWork, initLightbox, initReviews, initCopy, initFluid, initYear].forEach(function (fn) {
     try { fn(); } catch (err) { if (window.console) console.error(err); }
   });
 })();

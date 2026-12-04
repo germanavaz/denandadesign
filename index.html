@@ -2,705 +2,634 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Denanda Design | Designer Gráfico &amp; Web Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Design de Nanda — Fernanda de Menezes · Designer Gráfica</title>
     <meta
       name="description"
-      content="Fernanda de Menezes — Designer Gráfico, edição de vídeos, ilustração, identidade visual e criação de websites."
+      content="Fernanda de Menezes — designer gráfica e editora de vídeos. Artes para redes sociais, identidade visual, ilustração, websites e e-books."
     />
+    <meta name="theme-color" content="#100e2e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Design de Nanda — Designer Gráfica" />
+    <meta
+      property="og:description"
+      content="Artes para redes sociais, edição de vídeos, ilustração, identidade visual, websites e e-books."
+    />
+    <meta property="og:image" content="assets/img/og.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Fontes: Fraunces (títulos), Poppins (textos), Plus Jakarta Sans (rótulos/botões) -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Plus+Jakarta+Sans:wght@400..800&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-
-    <link rel="icon" type="image/png" href="assets/icons/logo.png" />
-
+    <link rel="preload" as="image" href="assets/img/hero-hand.webp" />
     <link rel="stylesheet" href="css/style.css" />
+
+    <script>
+      // Habilita os estados de entrada só quando há JS; sem JS o conteúdo aparece normalmente.
+      (function (d) {
+        var root = d.documentElement;
+        root.classList.add("js");
+        var ready = function () { root.classList.add("is-ready"); };
+        // Espera as fontes para a entrada não "pular" de fonte no meio da animação, com limite de tempo.
+        var t = setTimeout(ready, 1200);
+        if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { clearTimeout(t); ready(); });
+      })(document);
+    </script>
+    <script src="js/main.js" defer></script>
   </head>
+
   <body>
+    <!-- Ícones reutilizáveis -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-arrow-r" viewBox="0 0 24 24">
+        <path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-arrow-l" viewBox="0 0 24 24">
+        <path d="M20 12H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-arrow-d" viewBox="0 0 24 24">
+        <path d="M12 4v16m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z" fill="currentColor" />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
     <!-- ===================== HEADER ===================== -->
-    <header class="header">
-      <div class="container header__inner">
-        <a href="#topo" class="logo">
-          <img
-            src="assets/icons/logo.png"
-            alt="Denanda Design"
-            class="logo__mark"
-            width="150"
-          />
-          <!-- <span class="logo__text">Design de<br />Manda</span> -->
+    <header class="site-header" data-header>
+      <div class="container site-header__inner">
+        <a href="#topo" class="brand" aria-label="Design de Nanda — voltar ao início">
+          <span class="brand__mark" aria-hidden="true"></span>
         </a>
 
-        <ul class="social-row social-row--header">
-          <li>
-            <a
-              href="https://www.instagram.com/denandadesign/"
-              aria-label="Instagram"
-              ><img
-                src="assets/icons/instagram.png"
-                alt="Instagram"
-                width="20"
-                height="20"
-            /></a>
-          </li>
-          <li>
-            <a href="https://www.behance.net/demfnanda" aria-label="Behance"
-              ><img
-                src="assets/icons/behance.png"
-                alt="Behance"
-                width="20"
-                height="20"
-            /></a>
-          </li>
-          <li>
-            <a
-              href="https://br.fiverr.com/demfnanda?public_mode=true"
-              aria-label="Fiverr"
-              ><img
-                src="assets/icons/fiverr.png"
-                alt="Fiverr"
-                width="20"
-                height="20"
-            /></a>
-          </li>
-        </ul>
+        <nav class="site-nav" aria-label="Principal">
+          <ul>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#avaliacoes">Avaliações</a></li>
+          </ul>
+        </nav>
+
+        <a href="#contato" class="btn btn--small btn--light site-header__cta">
+          <span class="btn__label" data-text="Contato"><span>Contato</span></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+          <span class="menu-toggle__label" data-open>Menu</span>
+          <span class="menu-toggle__label" data-close>Fechar</span>
+        </button>
       </div>
     </header>
 
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" id="topo">
-      <div class="container hero__inner">
-        <div class="hero__content">
-          <h1 class="hero__title">Precisa de um<br />Designer Gráfico?</h1>
-          <p class="hero__kicker">Está no lugar certo!</p>
-          <p class="hero__text">
-            Meu nome é Fernanda de Menezes, tenho experiência a 4 anos no
-            mercado como Designer Gráfico e como Moviemaker, e no último ano
-            venho desenvolvendo ilustrações e criação de Web Sites.
-          </p>
-          <p class="hero__text">No que posso lhe ajudar?</p>
-          <a
-            href="https://www.instagram.com/denandadesign/"
-            class="btn btn--primary"
-            >Entre em contato</a
-          >
+    <!-- Menu mobile -->
+    <div class="menu" id="menu" data-menu inert>
+      <div class="menu__glow" aria-hidden="true"></div>
+      <nav class="container menu__inner" aria-label="Menu">
+        <ol class="menu__list">
+          <li><a href="#servicos"><span class="menu__num">01</span>Serviços</a></li>
+          <li><a href="#portfolio"><span class="menu__num">02</span>Portfólio</a></li>
+          <li><a href="#sobre"><span class="menu__num">03</span>Sobre</a></li>
+          <li><a href="#avaliacoes"><span class="menu__num">04</span>Avaliações</a></li>
+          <li><a href="#contato"><span class="menu__num">05</span>Contato</a></li>
+        </ol>
+        <div class="menu__foot">
+          <a href="mailto:denandadesignn@gmail.com">denandadesignn@gmail.com</a>
+          <ul class="socials">
+            <li><a href="https://www.instagram.com/denandadesign/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.behance.net/demfnanda" target="_blank" rel="noopener">Behance</a></li>
+            <li><a href="https://br.fiverr.com/demfnanda?public_mode=true" target="_blank" rel="noopener">Fiverr</a></li>
+          </ul>
         </div>
-
-        <div class="hero__figure">
-          <img
-            src="assets/images/hero-hand.webp"
-            alt="Ilustração de mão em 3D segurando uma esfera"
-            class="hero__hand"
-            width="480"
-            height="560"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== SERVIÇOS ===================== -->
-    <section class="services" id="servicos">
-      <div class="container">
-        <p class="eyebrow eyebrow--center">O que posso encontrar aqui?</p>
-        <h2 class="section-title section-title--center">Serviços</h2>
-        <p class="section-lead">
-          Oferecemos soluções personalizadas para atender às suas necessidades
-          de design e comunicação visual.
-        </p>
-
-        <div class="services__grid">
-          <article class="service-card">
-            <div class="service-card__icon">
-              <img
-                src="assets/icons/icon-social-media.svg"
-                alt="Ícone de artes para redes sociais"
-                width="40"
-                height="40"
-              />
-            </div>
-            <h3 class="service-card__title">Artes para redes sociais</h3>
-            <p class="service-card__text">
-              Torne suas redes sociais irresistíveis com designs profissionais!
-              Aumente seu alcance, engajamento e destaque-se da concorrência com
-              designs impactantes e personalizados para o seu feed.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-card__icon">
-              <img
-                src="assets/icons/icon-video.svg"
-                alt="Ícone de edição de vídeos"
-                width="40"
-                height="40"
-              />
-            </div>
-            <h3 class="service-card__title">Edição de vídeos</h3>
-            <p class="service-card__text">
-              Transforme suas redes sociais com a edição profissional.
-              Impulsione sua presença online, engaje seu público e conte
-              histórias cativantes com vídeos de alta qualidade.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-card__icon">
-              <img
-                src="assets/icons/icon-illustration.svg"
-                alt="Ícone de ilustração"
-                width="40"
-                height="40"
-              />
-            </div>
-            <h3 class="service-card__title">Ilustração</h3>
-            <p class="service-card__text">
-              Dê vida à imaginação das crianças com ilustrações encantadoras que
-              vão transportar os pequenos leitores para um mundo mágico cheio de
-              cores, personagens adoráveis e histórias cativantes.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-card__icon">
-              <img
-                src="assets/icons/icon-identity.svg"
-                alt="Ícone de identidade visual"
-                width="40"
-                height="40"
-              />
-            </div>
-            <h3 class="service-card__title">Identidade visual</h3>
-            <p class="service-card__text">
-              Destaque-se da multidão com uma identidade visual única e
-              memorável. Ofereço serviços de criação de identidade visual que
-              vão transformar sua marca em uma verdadeira referência.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-card__icon">
-              <img
-                src="assets/icons/icon-website.svg"
-                alt="Ícone de criação de website"
-                width="40"
-                height="40"
-              />
-            </div>
-            <h3 class="service-card__title">Criação de website</h3>
-            <p class="service-card__text">
-              Construa uma presença online impressionante com um site que vai
-              encontrar e cativar seu público. Um website não destaca apenas o
-              visual, mas também impulsiona o crescimento do negócio.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-card__icon">
-              <img
-                src="assets/icons/icon-ebook.svg"
-                alt="Ícone de e-book"
-                width="40"
-                height="40"
-              />
-            </div>
-            <h3 class="service-card__title">E-books</h3>
-            <p class="service-card__text">
-              Assim como um site atraente é essencial para a presença online de
-              uma empresa, um e-book bem projetado é crucial para quem deseja
-              compartilhar informações valiosas e conquistar a atenção do
-              público.
-            </p>
-          </article>
-        </div>
-
-        <div class="services__cta">
-          <a
-            href="https://www.instagram.com/denandadesign/"
-            class="btn btn--primary"
-            >Entre em contato</a
-          >
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== PORTFÓLIO ===================== -->
-    <section class="portfolio" id="portfolio">
-      <div class="container">
-        <p class="eyebrow eyebrow--center">Veja mais sobre meu trabalho</p>
-        <h2 class="section-title section-title--center">Portfólio</h2>
-
-        <div class="portfolio__grid">
-          <!-- <div class="portfolio__phone">
-            <img
-              src="assets/images/portfolio-phone.webp"
-              alt="Mockup de celular exibindo trabalhos do portfólio"
-              width="360"
-              height="720"
-            />
-          </div> -->
-
-          <div class="portfolio__thumbs">
-            <img
-              src="assets/images/portfolio-1.webp"
-              alt="Trabalho do portfólio 1"
-              width="360"
-              height="450"
-              loading="lazy"
-            />
-            <img
-              src="assets/images/portfolio-2.webp"
-              alt="Trabalho do portfólio 2"
-              width="360"
-              height="450"
-              loading="lazy"
-            />
-            <img
-              src="assets/images/portfolio-3.webp"
-              alt="Trabalho do portfólio 3"
-              width="360"
-              height="450"
-              loading="lazy"
-            />
-            <img
-              src="assets/images/portfolio-4.webp"
-              alt="Trabalho do portfólio 4"
-              width="360"
-              height="450"
-              loading="lazy"
-            />
-            <img
-              src="assets/images/portfolio-5.webp"
-              alt="Trabalho do portfólio 5"
-              width="360"
-              height="450"
-              loading="lazy"
-            />
-            <img
-              src="assets/images/portfolio-6.webp"
-              alt="Trabalho do portfólio 6"
-              width="360"
-              height="450"
-              loading="lazy"
-            />
-            <img
-              src="assets/images/portfolio-7.webp"
-              alt="Trabalho do portfólio 7"
-              width="360"
-              height="450"
-              loading="lazy"
-            />
-            <img
-              src="assets/images/portfolio-8.webp"
-              alt="Trabalho do portfólio 8"
-              width="360"
-              height="450"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== FAIXA LET'S CONNECT ===================== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-      </div>
-      <div class="marquee__track" aria-hidden="true">
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-        <span class="marquee__item"
-          >Let's connect
-          <svg viewBox="0 0 24 24" class="marquee__arrow">
-            <path
-              d="M5 12h13M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></span>
-      </div>
+      </nav>
     </div>
 
-    <!-- ===================== SOBRE MIM ===================== -->
-    <section class="about" id="sobre">
-      <div class="container">
-        <p class="eyebrow eyebrow--center">O que posso encontrar aqui?</p>
-        <h2 class="section-title section-title--center section-title--maroon">
-          Me conheça melhor
-        </h2>
-        <p class="section-lead">
-          Oferecemos soluções personalizadas para atender às suas necessidades
-          de design e comunicação visual.
-        </p>
+    <main id="conteudo">
+      <!-- ===================== HERO ===================== -->
+      <section class="hero" id="topo" data-hero>
+        <div class="hero__bg" aria-hidden="true" data-hero-glow></div>
 
-        <div class="about__grid">
-          <div class="about__photos">
-            <img
-              src="assets/images/about-photo-1.jpeg"
-              alt="Foto de Fernanda, sorrindo"
-              class="about__photo about__photo--1"
-              width="260"
-              height="260"
-            />
-            <!-- <img
-              src="assets/images/about-photo-2.png"
-              alt="Foto de Fernanda ao ar livre"
-              class="about__photo about__photo--2"
-              width="220"
-              height="280"
-            /> -->
-            <img
-              src="assets/images/about-photo-2.png"
-              alt="Foto de Fernanda em close"
-              class="about__photo about__photo--3"
-              width="220"
-              height="260"
-            />
-          </div>
-
-          <div class="about__content">
-            <p>
-              Olá! Me chamo Fernanda, trabalho com Designer Gráfico e Edição de
-              Vídeos, com 5 anos de experiência a alcançarem seus objetivos.
-              Minha abordagem é centrada no cliente, na minha paixão pelo
-              compromisso de cumprir prazos não é apenas uma promessa vazia, mas
-              sim o resultado de um compromisso contínuo com a organização,
-              planejamento e execução eficaz, o que me distinguem na área.
-            </p>
-            <p>
-              Ofereço uma variedade de serviços, incluindo Designer Gráfico para
-              Social Media, Edição de Vídeos e Criação de Conteúdo, todos
-              projetados para atender às necessidades individuais de cada
-              cliente.
-            </p>
-            <p>
-              Com uma sólida formação em Administração, me identifiquei com o
-              Marketing Digital no processo e acabei fazendo a Pós-graduação
-              voltada para a área de Design Gráfico em Portugal, ganhei uma
-              bolsa e simplesmente me joguei de corpo e alma nesse campo. Meus
-              clientes anteriores elogiam minha dedicação, atenção aos detalhes
-              e capacidade de entregar no prazo e dentro do orçamento.
-            </p>
-            <p>
-              Se você está procurando um profissional confiável e experiente
-              para ajudá-lo a alcançar seus objetivos, não hesite em entrar em
-              contato. Estou aqui para ajudar.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== AVALIAÇÕES ===================== -->
-    <section class="testimonials" id="avaliacoes">
-      <div class="container">
-        <p class="eyebrow eyebrow--center eyebrow--light">Quem me recomenda?</p>
-        <h2 class="section-title section-title--center section-title--light">
-          Avaliação dos clientes
-        </h2>
-        <p class="section-lead section-lead--light">
-          Oferecemos soluções personalizadas para atender às suas necessidades
-          de design e comunicação visual.
-        </p>
-
-        <div class="carousel" data-carousel>
-          <div class="carousel__viewport">
-            <ul class="carousel__track" data-carousel-track>
-              <li class="testimonial-card">
-                <p class="testimonial-card__quote">
-                  "A Fernanda é uma ótima profissional. Sempre atenta aos
-                  detalhes, responsável e muito pontual. Com certeza voltaria a
-                  trabalhar com ela."
-                </p>
-                <p class="testimonial-card__name">Emília Borges</p>
-                <p class="testimonial-card__role">Excelente</p>
-              </li>
-
-              <li class="testimonial-card">
-                <p class="testimonial-card__quote">
-                  "Excelente! Fernanda é super atenta aos detalhes e foi ao
-                  encontro exato do que eu pedi. Super recomendo!"
-                </p>
-                <p class="testimonial-card__name">Aldeb Ricado</p>
-                <p class="testimonial-card__role">Empreendedor</p>
-              </li>
-
-              <li class="testimonial-card">
-                <p class="testimonial-card__quote">
-                  "Very effective and easy to work with. Thank you very much,
-                  hope to work with you again soon."
-                </p>
-                <p class="testimonial-card__name">MagniFinance</p>
-                <p class="testimonial-card__role">Empresa</p>
-              </li>
-
-              <li class="testimonial-card">
-                <p class="testimonial-card__quote">
-                  "Working with Fernanda was great, very good communication and
-                  care for the project. Thanks, Fernanda."
-                </p>
-                <p class="testimonial-card__name">Kwan</p>
-                <p class="testimonial-card__role">Empresa</p>
-              </li>
-
-              <li class="testimonial-card">
-                <p class="testimonial-card__quote">
-                  "Fernanda é uma excelente profissional. Ela captou rapidamente
-                  a ideia e produziu todos os assets com excelência, além das
-                  expectativas. Foi responsável durante todo o processo e
-                  entregou tudo antes do prazo. Recomendo!"
-                </p>
-                <p class="testimonial-card__name">Lucas Bierneth</p>
-                <p class="testimonial-card__role">Criador de conteúdo</p>
-              </li>
-            </ul>
-          </div>
-
-          <div class="carousel__controls">
-            <button
-              type="button"
-              class="carousel__arrow carousel__arrow--prev"
-              data-carousel-prev
-              aria-label="Avaliação anterior"
-            >
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M15 6l-6 6 6 6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-            <div class="carousel__dots" data-carousel-dots></div>
-            <button
-              type="button"
-              class="carousel__arrow carousel__arrow--next"
-              data-carousel-next
-              aria-label="Próxima avaliação"
-            >
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M9 6l6 6-6 6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== FOOTER ===================== -->
-    <footer class="footer" id="contato">
-      <div class="container footer__inner">
-        <div class="footer__brand">
+        <figure class="hero__figure" aria-hidden="true">
           <img
-            src="assets/icons/logo.png"
-            alt="Denanda Design"
-            class="logo__mark"
-            width="150"
+            src="assets/img/hero-hand.webp"
+            alt=""
+            width="457"
+            height="792"
+            class="hero__hand"
+            data-hero-hand
+            fetchpriority="high"
           />
+        </figure>
+
+        <div class="container hero__content">
+          <p class="label hero__eyebrow" style="--d: 0ms">
+            <span class="dot" aria-hidden="true"></span>
+            Fernanda de Menezes — Designer gráfica
+          </p>
+
+          <h1 class="hero__title">
+            <span class="line" style="--d: 80ms"><span>Precisa de um</span></span>
+            <span class="line line--indent" style="--d: 180ms"><span><em>designer</em></span></span>
+            <span class="line" style="--d: 260ms"><span><em>gráfico?</em></span></span>
+          </h1>
+
+          <div class="hero__intro" style="--d: 520ms">
+            <p class="hero__kicker">Está no lugar certo.</p>
+            <p class="hero__text">
+              Sou designer gráfica e videomaker há 5 anos — e, mais recentemente, venho criando
+              ilustrações e websites. No que posso ajudar você?
+            </p>
+            <div class="hero__actions">
+              <a href="#contato" class="btn btn--primary">
+                <span class="btn__label" data-text="Entre em contato"><span>Entre em contato</span></span>
+                <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow-r" /></svg>
+              </a>
+              <a href="#portfolio" class="btn btn--ghost">
+                <span class="btn__label" data-text="Ver portfólio"><span>Ver portfólio</span></span>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div class="footer__contact">
-          <p class="footer__title">Estou aqui para ajudar!</p>
-          <p class="footer__text">
-            Entre em contato conosco e tire todas as suas dúvidas.
-          </p>
-          <a href="mailto:denandadesignn@gmail.com" class="footer__email">
-            <img
-              src="assets/icons/icon-mail.svg"
-              alt=""
-              width="18"
-              height="18"
-            />
-            denandadesignn@gmail.com
+        <div class="container hero__meta" style="--d: 680ms">
+          <ul class="hero__disciplines" aria-label="Especialidades">
+            <li>Design gráfico</li>
+            <li>Edição de vídeo</li>
+            <li>Ilustração</li>
+            <li>Websites</li>
+          </ul>
+          <a href="#servicos" class="scroll-cue">
+            Role para explorar
+            <svg aria-hidden="true"><use href="#i-arrow-d" /></svg>
           </a>
         </div>
+      </section>
 
-        <ul class="social-row social-row--footer">
-          <li>
-            <a
-              href="https://www.instagram.com/denandadesign/"
-              aria-label="Instagram"
-              ><img
-                src="assets/icons/instagram.png"
-                alt="Instagram"
-                width="18"
-                height="18"
-            /></a>
-          </li>
-          <li>
-            <a href="https://www.behance.net/demfnanda" aria-label="Behance"
-              ><img
-                src="assets/icons/behance.png"
-                alt="Behance"
-                width="18"
-                height="18"
-            /></a>
-          </li>
-          <li>
-            <a
-              href="https://br.fiverr.com/demfnanda?public_mode=true"
-              aria-label="Fiverr"
-              ><img
-                src="assets/icons/fiverr.png"
-                alt="Facebook"
-                width="18"
-                height="18"
-            /></a>
-          </li>
-        </ul>
+      <!-- ===================== SERVIÇOS ===================== -->
+      <section class="services section" id="servicos">
+        <div class="container">
+          <header class="section-head">
+            <p class="label section-head__eyebrow" data-reveal><span class="label__num">(01)</span> O que posso fazer por você</p>
+            <h2 class="display section-head__title" data-reveal="lines">
+              <span class="line"><span>Serviços</span></span>
+            </h2>
+            <p class="section-head__lead" data-reveal style="--d: 120ms">
+              Soluções personalizadas em design e comunicação visual — do feed ao site, com atenção
+              a cada detalhe e compromisso com o prazo.
+            </p>
+          </header>
+
+          <ol class="service-list" data-reveal="stagger">
+            <li class="service" style="--i: 0">
+              <a class="service__link" href="mailto:denandadesignn@gmail.com?subject=Or%C3%A7amento%3A%20Artes%20para%20redes%20sociais">
+                <span class="service__num">01</span>
+                <h3 class="service__title">Artes para redes sociais</h3>
+                <p class="service__text">
+                  Torne suas redes irresistíveis com designs profissionais. Aumente alcance e
+                  engajamento e destaque-se da concorrência com um feed impactante e personalizado.
+                </p>
+                <span class="service__cta">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+              </a>
+            </li>
+            <li class="service" style="--i: 1">
+              <a class="service__link" href="mailto:denandadesignn@gmail.com?subject=Or%C3%A7amento%3A%20Edi%C3%A7%C3%A3o%20de%20v%C3%ADdeos">
+                <span class="service__num">02</span>
+                <h3 class="service__title">Edição de vídeos</h3>
+                <p class="service__text">
+                  Edição profissional para impulsionar sua presença online, engajar seu público e
+                  contar histórias cativantes com vídeos de alta qualidade.
+                </p>
+                <span class="service__cta">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+              </a>
+            </li>
+            <li class="service" style="--i: 2">
+              <a class="service__link" href="mailto:denandadesignn@gmail.com?subject=Or%C3%A7amento%3A%20Ilustra%C3%A7%C3%A3o">
+                <span class="service__num">03</span>
+                <h3 class="service__title">Ilustração</h3>
+                <p class="service__text">
+                  Ilustrações encantadoras que transportam os pequenos leitores para um mundo mágico,
+                  cheio de cores, personagens adoráveis e histórias cativantes.
+                </p>
+                <span class="service__cta">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+              </a>
+            </li>
+            <li class="service" style="--i: 3">
+              <a class="service__link" href="mailto:denandadesignn@gmail.com?subject=Or%C3%A7amento%3A%20Identidade%20visual">
+                <span class="service__num">04</span>
+                <h3 class="service__title">Identidade visual</h3>
+                <p class="service__text">
+                  Uma identidade única e memorável, criada para destacar sua marca da multidão e
+                  transformá-la em uma verdadeira referência.
+                </p>
+                <span class="service__cta">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+              </a>
+            </li>
+            <li class="service" style="--i: 4">
+              <a class="service__link" href="mailto:denandadesignn@gmail.com?subject=Or%C3%A7amento%3A%20Cria%C3%A7%C3%A3o%20de%20website">
+                <span class="service__num">05</span>
+                <h3 class="service__title">Criação de websites</h3>
+                <p class="service__text">
+                  Uma presença online que encontra e cativa seu público. Um site que não só valoriza
+                  o visual, mas impulsiona o crescimento do seu negócio.
+                </p>
+                <span class="service__cta">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+              </a>
+            </li>
+            <li class="service" style="--i: 5">
+              <a class="service__link" href="mailto:denandadesignn@gmail.com?subject=Or%C3%A7amento%3A%20E-book">
+                <span class="service__num">06</span>
+                <h3 class="service__title">E-books</h3>
+                <p class="service__text">
+                  Assim como um bom site, um e-book bem projetado é essencial para compartilhar
+                  informações valiosas e conquistar a atenção do público.
+                </p>
+                <span class="service__cta">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== PORTFÓLIO ===================== -->
+      <section class="work" id="portfolio" aria-labelledby="work-title" data-work>
+        <div class="work__sticky" data-work-sticky>
+          <div class="container work__head">
+            <div class="work__heading">
+              <p class="label" data-reveal><span class="label__num">(02)</span> Trabalhos selecionados</p>
+              <h2 class="display" id="work-title" data-reveal="lines">
+                <span class="line"><span>Portfólio</span></span>
+              </h2>
+            </div>
+            <div class="work__aside" data-reveal style="--d: 120ms">
+              <p class="work__counter" aria-hidden="true">
+                <span data-work-current>01</span><span class="work__counter-sep">/</span><span data-work-total>08</span>
+              </p>
+              <a class="link-arrow" href="https://www.behance.net/demfnanda" target="_blank" rel="noopener">
+                Ver tudo no Behance <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="work__viewport" data-work-viewport>
+            <ol class="work__track" data-work-track>
+              <li class="work-card">
+                <button class="work-card__media" type="button" data-lightbox="0" aria-label="Ampliar: Identidade Visual">
+                  <img src="assets/img/work-01.webp" alt="Carrossel “Identidade Visual — qual a importância de se ter uma?”, com rosto robótico em tons de laranja" width="768" height="960" loading="lazy" decoding="async" />
+                </button>
+                <div class="work-card__meta">
+                  <span class="work-card__num">01</span>
+                  <div>
+                    <h3 class="work-card__title">Identidade Visual</h3>
+                    <p class="work-card__sub">Qual a importância de se ter uma?</p>
+                  </div>
+                </div>
+              </li>
+              <li class="work-card">
+                <button class="work-card__media" type="button" data-lightbox="1" aria-label="Ampliar: Mercado Digital">
+                  <img src="assets/img/work-02.webp" alt="Carrossel “Mercado Digital — o atual mundo dos negócios”, com peça de xadrez se desfazendo" width="768" height="960" loading="lazy" decoding="async" />
+                </button>
+                <div class="work-card__meta">
+                  <span class="work-card__num">02</span>
+                  <div>
+                    <h3 class="work-card__title">Mercado Digital</h3>
+                    <p class="work-card__sub">O atual mundo dos negócios</p>
+                  </div>
+                </div>
+              </li>
+              <li class="work-card">
+                <button class="work-card__media" type="button" data-lightbox="2" aria-label="Ampliar: Princípios do Design">
+                  <img src="assets/img/work-03.webp" alt="Carrossel “Princípios do Design”, com tablet ilustrado sobre fundo roxo" width="768" height="960" loading="lazy" decoding="async" />
+                </button>
+                <div class="work-card__meta">
+                  <span class="work-card__num">03</span>
+                  <div>
+                    <h3 class="work-card__title">Princípios do Design</h3>
+                    <p class="work-card__sub">Carrossel educativo</p>
+                  </div>
+                </div>
+              </li>
+              <li class="work-card">
+                <button class="work-card__media" type="button" data-lightbox="3" aria-label="Ampliar: Brand Copywriting">
+                  <img src="assets/img/work-04.webp" alt="Carrossel “O que é Brand Copywriting?”, com garrafas e latas de refrigerante" width="768" height="960" loading="lazy" decoding="async" />
+                </button>
+                <div class="work-card__meta">
+                  <span class="work-card__num">04</span>
+                  <div>
+                    <h3 class="work-card__title">Brand Copywriting</h3>
+                    <p class="work-card__sub">O que é?</p>
+                  </div>
+                </div>
+              </li>
+              <li class="work-card">
+                <button class="work-card__media" type="button" data-lightbox="4" aria-label="Ampliar: Como a Barbie construiu confiança">
+                  <img src="assets/img/work-05.webp" alt="Carrossel “Como a Barbie construiu confiança”, com duas ecobags da marca" width="768" height="960" loading="lazy" decoding="async" />
+                </button>
+                <div class="work-card__meta">
+                  <span class="work-card__num">05</span>
+                  <div>
+                    <h3 class="work-card__title">Barbie</h3>
+                    <p class="work-card__sub">Como construiu confiança</p>
+                  </div>
+                </div>
+              </li>
+              <li class="work-card">
+                <button class="work-card__media" type="button" data-lightbox="5" aria-label="Ampliar: Sua marca não serve a todos">
+                  <img src="assets/img/work-06.webp" alt="Carrossel “Sua marca pode servir alguém, mas não pode servir a todos”, com gráfico de porcentagens em gradiente" width="768" height="960" loading="lazy" decoding="async" />
+                </button>
+                <div class="work-card__meta">
+                  <span class="work-card__num">06</span>
+                  <div>
+                    <h3 class="work-card__title">Posicionamento</h3>
+                    <p class="work-card__sub">Sua marca não serve a todos</p>
+                  </div>
+                </div>
+              </li>
+              <li class="work-card">
+                <button class="work-card__media" type="button" data-lightbox="6" aria-label="Ampliar: Ative o ON">
+                  <img src="assets/img/work-07.webp" alt="Post “Ative o ON para o futuro melhor da sua marca”, com lâmpada sobre interruptor" width="768" height="960" loading="lazy" decoding="async" />
+                </button>
+                <div class="work-card__meta">
+                  <span class="work-card__num">07</span>
+                  <div>
+                    <h3 class="work-card__title">Ative o ON</h3>
+                    <p class="work-card__sub">Para o futuro da sua marca</p>
+                  </div>
+                </div>
+              </li>
+              <li class="work-card">
+                <button class="work-card__media" type="button" data-lightbox="7" aria-label="Ampliar: Sistema de Brand">
+                  <img src="assets/img/work-08.webp" alt="Carrossel “Por que o sistema de Brand é importante?”, com caixas e celular com a marca" width="768" height="960" loading="lazy" decoding="async" />
+                </button>
+                <div class="work-card__meta">
+                  <span class="work-card__num">08</span>
+                  <div>
+                    <h3 class="work-card__title">Sistema de Brand</h3>
+                    <p class="work-card__sub">Por que é importante?</p>
+                  </div>
+                </div>
+              </li>
+              <li class="work-card work-card--more">
+                <a class="work-more" href="https://www.behance.net/demfnanda" target="_blank" rel="noopener">
+                  <span class="work-more__title">Mais projetos no <em>Behance</em></span>
+                  <span class="work-more__icon"><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+                </a>
+              </li>
+            </ol>
+          </div>
+
+          <div class="container work__progress" aria-hidden="true">
+            <span class="work__bar"><span data-work-bar></span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== FAIXA ===================== -->
+      <a class="marquee" href="#contato" aria-label="Vamos conversar — ir para o contato">
+        <span class="marquee__track" aria-hidden="true">
+          <span class="marquee__group">
+            <span class="marquee__item"><em>Let’s</em> connect</span>
+            <svg class="marquee__spark"><use href="#i-spark" /></svg>
+            <span class="marquee__item"><em>Let’s</em> connect</span>
+            <svg class="marquee__spark"><use href="#i-spark" /></svg>
+            <span class="marquee__item"><em>Let’s</em> connect</span>
+            <svg class="marquee__spark"><use href="#i-spark" /></svg>
+          </span>
+          <span class="marquee__group">
+            <span class="marquee__item"><em>Let’s</em> connect</span>
+            <svg class="marquee__spark"><use href="#i-spark" /></svg>
+            <span class="marquee__item"><em>Let’s</em> connect</span>
+            <svg class="marquee__spark"><use href="#i-spark" /></svg>
+            <span class="marquee__item"><em>Let’s</em> connect</span>
+            <svg class="marquee__spark"><use href="#i-spark" /></svg>
+          </span>
+        </span>
+      </a>
+
+      <!-- ===================== SOBRE ===================== -->
+      <section class="about section" id="sobre">
+        <div class="container about__grid">
+          <header class="about__head">
+            <p class="label" data-reveal><span class="label__num">(03)</span> Sobre mim</p>
+            <h2 class="display" data-reveal="lines">
+              <span class="line"><span>Me conheça</span></span>
+              <span class="line"><span><em>melhor</em></span></span>
+            </h2>
+          </header>
+
+          <div class="about__photos">
+            <figure class="about__photo about__photo--main" data-reveal="clip">
+              <img src="assets/img/about-portrait.webp" alt="Fernanda em uma estação de metrô, de casaco preto, olhando para a câmera" width="270" height="400" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="about__photo about__photo--small" data-reveal="clip" style="--d: 160ms">
+              <img src="assets/img/about-selfie.webp" alt="Fernanda sorrindo, com a mão tatuada apoiada na cabeça" width="460" height="460" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+
+          <div class="about__body">
+            <p class="about__lead" data-reveal>
+              Olá! Me chamo Fernanda — designer gráfica e editora de vídeos, com
+              <strong>5 anos de experiência</strong> ajudando clientes a alcançarem seus objetivos.
+            </p>
+
+            <div class="about__text" data-reveal style="--d: 100ms">
+              <p>
+                Minha abordagem é centrada no cliente. Cumprir prazos não é uma promessa vazia: é o
+                resultado de um compromisso contínuo com organização, planejamento e execução
+                eficaz — o que me distingue na área.
+              </p>
+              <p>
+                Com formação em Administração, me identifiquei com o Marketing Digital e acabei
+                fazendo uma pós-graduação em Design Gráfico em Portugal. Ganhei uma bolsa e me joguei
+                de corpo e alma nesse campo.
+              </p>
+              <p>
+                Meus clientes elogiam a dedicação, a atenção aos detalhes e a capacidade de entregar
+                no prazo e dentro do orçamento. Se você procura uma profissional confiável e
+                experiente, fale comigo. Estou aqui para ajudar.
+              </p>
+            </div>
+
+            <dl class="facts" data-reveal="stagger">
+              <div class="fact" style="--i: 0">
+                <dt>5 anos</dt>
+                <dd>de experiência em design gráfico e edição de vídeos</dd>
+              </div>
+              <div class="fact" style="--i: 1">
+                <dt>Portugal</dt>
+                <dd>pós-graduação em Design Gráfico, com bolsa</dd>
+              </div>
+              <div class="fact" style="--i: 2">
+                <dt>Administração</dt>
+                <dd>formação que trouxe o olhar de marketing digital</dd>
+              </div>
+              <div class="fact" style="--i: 3">
+                <dt>No prazo</dt>
+                <dd>organização, planejamento e execução eficaz</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== AVALIAÇÕES ===================== -->
+      <section class="reviews section" id="avaliacoes" aria-labelledby="reviews-title">
+        <div class="container">
+          <header class="reviews__head">
+            <div>
+              <p class="label" data-reveal><span class="label__num">(04)</span> Quem me recomenda</p>
+              <h2 class="display display--md" id="reviews-title" data-reveal="lines">
+                <span class="line"><span>Avaliação dos clientes</span></span>
+              </h2>
+            </div>
+          </header>
+
+          <div class="reviews__carousel" data-reviews data-reveal style="--d: 120ms" role="region" aria-roledescription="carrossel" aria-label="Avaliações de clientes">
+            <svg class="reviews__mark" aria-hidden="true" viewBox="0 0 64 48"><path d="M0 48V28C0 12 9 2 26 0l2 7C18 10 14 16 13 23h13v25H0Zm36 0V28C36 12 45 2 62 0l2 7c-10 3-14 9-15 16h13v25H36Z" fill="currentColor"/></svg>
+
+            <div class="reviews__stage" data-reviews-stage aria-live="polite">
+              <figure class="review" data-review aria-roledescription="slide" aria-label="1 de 5">
+                <blockquote class="review__quote">
+                  <p>A Fernanda é uma ótima profissional. Sempre atenta aos detalhes, responsável e muito pontual. Com certeza voltaria a trabalhar com ela.</p>
+                </blockquote>
+                <figcaption class="review__author"><span class="review__name">Emília Borges</span><span class="review__role">Excelente</span></figcaption>
+              </figure>
+              <figure class="review" data-review aria-roledescription="slide" aria-label="2 de 5">
+                <blockquote class="review__quote">
+                  <p>Excelente! Fernanda é super atenta aos detalhes e foi ao encontro exato do que eu pedi. Super recomendo!</p>
+                </blockquote>
+                <figcaption class="review__author"><span class="review__name">Aldeb Ricado</span><span class="review__role">Empreendedor</span></figcaption>
+              </figure>
+              <figure class="review" data-review aria-roledescription="slide" aria-label="3 de 5" lang="en">
+                <blockquote class="review__quote">
+                  <p>Very effective and easy to work with. Thank you very much, hope to work with you again soon.</p>
+                </blockquote>
+                <figcaption class="review__author"><span class="review__name">MagniFinance</span><span class="review__role" lang="pt-BR">Empresa</span></figcaption>
+              </figure>
+              <figure class="review" data-review aria-roledescription="slide" aria-label="4 de 5" lang="en">
+                <blockquote class="review__quote">
+                  <p>Working with Fernanda was great, very good communication and care for the project. Thanks, Fernanda.</p>
+                </blockquote>
+                <figcaption class="review__author"><span class="review__name">Kwan</span><span class="review__role" lang="pt-BR">Empresa</span></figcaption>
+              </figure>
+              <figure class="review" data-review aria-roledescription="slide" aria-label="5 de 5">
+                <blockquote class="review__quote">
+                  <p>Fernanda é uma excelente profissional. Captou rapidamente a ideia e produziu todos os assets com excelência, além das expectativas. Foi responsável durante todo o processo e entregou tudo antes do prazo. Recomendo!</p>
+                </blockquote>
+                <figcaption class="review__author"><span class="review__name">Lucas Bierneth</span><span class="review__role">Criador de conteúdo</span></figcaption>
+              </figure>
+            </div>
+
+            <div class="reviews__controls">
+              <p class="reviews__count" aria-hidden="true"><span data-reviews-current>01</span> / 05</p>
+              <div class="reviews__dots" data-reviews-dots></div>
+              <div class="reviews__arrows">
+                <button type="button" class="round-btn" data-reviews-prev aria-label="Avaliação anterior">
+                  <svg aria-hidden="true"><use href="#i-arrow-l" /></svg>
+                </button>
+                <button type="button" class="round-btn" data-reviews-next aria-label="Próxima avaliação">
+                  <svg aria-hidden="true"><use href="#i-arrow-r" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CONTATO ===================== -->
+      <section class="contact" id="contato" aria-labelledby="contact-title">
+        <div class="contact__glow" aria-hidden="true"></div>
+        <div class="container contact__inner">
+          <p class="label" data-reveal><span class="label__num">(05)</span> Contato</p>
+          <h2 class="display display--xl contact__title" id="contact-title" data-reveal="lines">
+            <span class="line"><span>Estou aqui</span></span>
+            <span class="line line--indent"><span><em>para ajudar.</em></span></span>
+          </h2>
+
+          <div class="contact__row" data-reveal style="--d: 160ms">
+            <p class="contact__text">Entre em contato e tire todas as suas dúvidas. Vamos tirar seu projeto do papel.</p>
+
+            <div class="contact__mail">
+              <a class="contact__email" href="mailto:denandadesignn@gmail.com">denandadesignn@gmail.com</a>
+              <button type="button" class="copy-btn" data-copy="denandadesignn@gmail.com">
+                <span class="copy-btn__label" data-copy-idle>Copiar e-mail</span>
+                <span class="copy-btn__label" data-copy-done aria-hidden="true">Copiado ✓</span>
+              </button>
+              <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+            </div>
+          </div>
+
+          <ul class="contact__socials" data-reveal style="--d: 220ms">
+            <li>
+              <a href="https://www.instagram.com/denandadesign/" target="_blank" rel="noopener">
+                <span class="contact__social-label">Instagram</span>
+                <span class="contact__social-handle">@denandadesign</span>
+                <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.behance.net/demfnanda" target="_blank" rel="noopener">
+                <span class="contact__social-label">Behance</span>
+                <span class="contact__social-handle">demfnanda</span>
+                <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://br.fiverr.com/demfnanda?public_mode=true" target="_blank" rel="noopener">
+                <span class="contact__social-label">Fiverr</span>
+                <span class="contact__social-handle">demfnanda</span>
+                <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__logo" role="img" aria-label="Design de Nanda"></div>
+        <div class="footer__bar">
+          <p>© <span data-year>2026</span> Design de Nanda. Todos os direitos reservados.</p>
+          <a href="#topo" class="footer__top">Voltar ao topo <svg aria-hidden="true"><use href="#i-arrow-d" /></svg></a>
+        </div>
       </div>
-
-      <p class="footer__copy">
-        © 2026 Denanda Design. Todos os direitos reservados.
-      </p>
     </footer>
 
-    <script src="js/script.js"></script>
+    <!-- ===================== LIGHTBOX ===================== -->
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Visualizar trabalho">
+      <div class="lightbox__inner">
+        <figure class="lightbox__figure">
+          <img src="" alt="" width="768" height="960" data-lightbox-img />
+          <figcaption class="lightbox__caption">
+            <span class="lightbox__num" data-lightbox-num>01</span>
+            <span data-lightbox-title></span>
+          </figcaption>
+        </figure>
+        <button type="button" class="round-btn lightbox__close" data-lightbox-close aria-label="Fechar">
+          <svg aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+        <button type="button" class="round-btn lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Trabalho anterior">
+          <svg aria-hidden="true"><use href="#i-arrow-l" /></svg>
+        </button>
+        <button type="button" class="round-btn lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Próximo trabalho">
+          <svg aria-hidden="true"><use href="#i-arrow-r" /></svg>
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>

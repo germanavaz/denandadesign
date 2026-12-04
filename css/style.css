@@ -207,16 +207,16 @@ em {
   will-change: transform;
 }
 .fluid__blob--lead {
-  width: 360px;
-  height: 360px;
-  margin: -180px 0 0 -180px;
-  background: radial-gradient(closest-side, rgb(156 36 120 / 0.65), rgb(122 44 140 / 0.3) 55%, transparent);
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  background: radial-gradient(closest-side, rgb(156 36 120 / 0.36), rgb(122 44 140 / 0.15) 55%, transparent);
 }
 .fluid__blob--tail {
-  width: 560px;
-  height: 560px;
-  margin: -280px 0 0 -280px;
-  background: radial-gradient(closest-side, rgb(91 42 134 / 0.42), rgb(91 42 134 / 0.16) 60%, transparent);
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  background: radial-gradient(closest-side, rgb(91 42 134 / 0.22), rgb(91 42 134 / 0.08) 60%, transparent);
 }
 
 /* =========================================================

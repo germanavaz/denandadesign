@@ -415,10 +415,7 @@ em {
 .brand__mark {
   display: block;
   width: 96px;
-  aspect-ratio: 617 / 301;
-  background: var(--gradient-logo);
-  -webkit-mask: url("../assets/img/logo.webp") center / contain no-repeat;
-  mask: url("../assets/img/logo.webp") center / contain no-repeat;
+  height: auto;
 }
 
 .site-nav ul {
@@ -584,7 +581,8 @@ em {
 .hero__figure {
   position: absolute;
   z-index: -1;
-  right: clamp(-24px, 6vw, 140px);
+  /* ancorada à grade do conteúdo: em telas largas a mão acompanha o texto em vez de fugir para a borda */
+  right: calc(max(0px, (100vw - var(--container)) / 2) + clamp(-24px, 6vw, 140px));
   bottom: -2%;
   height: min(96svh, 980px);
   aspect-ratio: 457 / 792;
@@ -1413,14 +1411,13 @@ html:not(.js) .reviews__controls {
 .contact {
   position: relative;
   isolation: isolate;
-  padding-block: var(--section-space) clamp(72px, 8vw, 120px);
-  overflow-x: clip;
+  padding-block: var(--section-space) clamp(56px, 6vw, 88px);
+  overflow: clip;
 }
-/* o brilho atravessa para o rodapé (fundo transparente), sem corte na borda da seção */
 .contact__glow {
   position: absolute;
   z-index: -1;
-  inset: 30% -20% -60% 20%;
+  inset: 15% -20% 0 20%;
   background:
     radial-gradient(40% 45% at 55% 50%, rgb(156 36 120 / 0.45), transparent 72%),
     radial-gradient(30% 35% at 75% 70%, rgb(242 121 74 / 0.28), transparent 72%);
@@ -1576,20 +1573,10 @@ html:not(.js) .reviews__controls {
 .footer {
   padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
-.footer__logo {
-  width: 100%;
-  aspect-ratio: 617 / 301;
-  max-height: 46vh;
-  background: var(--gradient-warm);
-  background: linear-gradient(95deg, var(--purple) 0%, var(--magenta) 35%, var(--pink) 60%, var(--orange) 100%);
-  -webkit-mask: url("../assets/img/logo.webp") center / contain no-repeat;
-  mask: url("../assets/img/logo.webp") center / contain no-repeat;
-}
 .footer__bar {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin-top: clamp(32px, 4vw, 56px);
   padding-top: 20px;
   border-top: 1px solid var(--hairline);
   font-family: var(--font-label);
